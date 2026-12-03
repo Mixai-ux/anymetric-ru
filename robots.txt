@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Form confirmation pages have no search value
+Disallow: /thank-you
+Disallow: /feedback
+
+Sitemap: https://ru.anymetric.ai/sitemap.xml

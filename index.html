@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="alternate" hreflang="en" href="https://anymetric.ai/" />
-<link rel="alternate" hreflang="ru" href="https://ru.anymetric.ai/" />
 
 <!-- — Favicons — -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -18,10 +17,15 @@
 
 <!-- ── Open Graph ── -->
 <meta property="og:type"        content="website">
-<meta property="og:url"         content="https://anymetric.ai/ru/">
+<meta property="og:url" content="https://ru.anymetric.ai/">
+<link rel="canonical" href="https://ru.anymetric.ai/">
+<link rel="alternate" hreflang="en" href="https://anymetric.ai/">
+<link rel="alternate" hreflang="de" href="https://anymetric.ai/de/">
+<link rel="alternate" hreflang="ru" href="https://ru.anymetric.ai/">
+<link rel="alternate" hreflang="x-default" href="https://anymetric.ai/">
 <meta property="og:title"       content="anymetric — лаборатория ИИ-продуктов и выручки">
 <meta property="og:description" content="ИИ-продукты с гарантированным результатом. Находим узкие места по выручке и устраняем их быстро — голосовые и чат-агенты, агентная автоматизация, AEO/GEO, аналитика, рабочие процессы команды.">
-<meta property="og:image"       content="https://anymetric.ai/og-image.png">
+<meta property="og:image"       content="https://ru.anymetric.ai/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale"      content="ru_RU">
@@ -33,14 +37,9 @@
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="anymetric — лаборатория ИИ-продуктов и выручки">
 <meta name="twitter:description" content="ИИ-продукты с гарантированным результатом. Находим узкие места по выручке и устраняем их быстро — голосовые и чат-агенты, агентная автоматизация, AEO/GEO, аналитика, рабочие процессы команды.">
-<meta name="twitter:image"       content="https://anymetric.ai/og-image.png">
+<meta name="twitter:image"       content="https://ru.anymetric.ai/og-image.png">
 
 <!-- ── Canonical ── -->
-<link rel="canonical" href="https://anymetric.ai/ru/">
-<link rel="alternate" hreflang="en" href="https://anymetric.ai/">
-<link rel="alternate" hreflang="de" href="https://anymetric.ai/de/">
-<link rel="alternate" hreflang="ru" href="https://anymetric.ai/ru/">
-<link rel="alternate" hreflang="x-default" href="https://anymetric.ai/">
 
 <!-- ── Plausible Analytics (privacy-first, GDPR-compliant, no cookies) ── -->
 <script defer data-domain="anymetric.ai" src="https://plausible.io/js/script.tagged-events.js"></script>
@@ -182,7 +181,8 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
 <style>
 /* ══════════════════════════════════════════
    DESIGN TOKENS
@@ -801,7 +801,7 @@ html, body { max-width:100%; overflow-x:hidden; }
       <span class="nav-wordmark">anymetric</span>
     </a>
   <div class="nav-right">
-    <details class="lang-sw" id="langSw" role="navigation" aria-label="Language"><summary class="ls-cur" lang="ru">RU ▾</summary><div class="ls-drop"><a href="/" class="ls-opt" lang="en" hreflang="en">EN</a><a href="/de/" class="ls-opt" lang="de" hreflang="de">DE</a><a href="#" class="ls-opt ls-active" lang="ru" hreflang="ru">RU</a></div></details>
+    <details class="lang-sw" id="langSw" role="navigation" aria-label="Language"><summary class="ls-cur" lang="ru">RU ▾</summary><div class="ls-drop"><a href="https://anymetric.ai/" class="ls-opt" lang="en" hreflang="en">EN</a><a href="https://anymetric.ai/de/" class="ls-opt" lang="de" hreflang="de">DE</a><a href="#" class="ls-opt ls-active" lang="ru" hreflang="ru">RU</a></div></details>
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect fill="currentColor" x="3" y="6" width="18" height="2" rx="1"/><rect fill="currentColor" x="3" y="11" width="18" height="2" rx="1"/><rect fill="currentColor" x="3" y="16" width="18" height="2" rx="1"/></svg>
     </button>

@@ -1,0 +1,21 @@
+{
+  "name": "anymetric — аутсорсинг продакт-менеджмента",
+  "short_name": "anymetric",
+  "description": "Аутсорсинг продакт-менеджмента для e-commerce и SaaS: привлечение, онбординг, конверсия, удержание, продуктовые аудиты и AI-агенты.",
+  "icons": [
+    {
+      "src": "/android-chrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#ecebe4",
+  "background_color": "#ecebe4",
+  "display": "standalone",
+  "start_url": "/"
+}
