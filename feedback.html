@@ -1,21 +1,20 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0a2e">
-<meta name="robots" content="noindex">
-<title>Свяжитесь с нами &mdash; anymetric</title>
-<meta name="description" content="Напишите нам. Вопросы, отзывы, всё что угодно.">
-
-<meta property="og:title" content="Свяжитесь с нами — anymetric">
-<meta property="og:description" content="Напишите нам.">
-<meta property="og:image" content="https://ru.anymetric.ai/og-image-v2.png">
-<meta property="og:url" content="https://ru.anymetric.ai/feedback">
-
-
-<link rel="preload" href="/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#0f0a2e" name="theme-color"/>
+<meta content="noindex" name="robots"/>
+<title>Связаться с нами | Anymetric</title>
+<meta content="Напишите нам. Вопросы, отзывы, что угодно." name="description"/>
+<meta content="Связаться с нами | anymetric" property="og:title"/>
+<meta content="Напишите нам." property="og:description"/>
+<meta content="https://ru.anymetric.ai/og-image-v2.png" property="og:image"/>
+<meta content="https://ru.anymetric.ai/feedback" property="og:url"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
     --bg:#0f0a2e;
@@ -130,68 +129,47 @@
   footer a{color:var(--muted);text-decoration:none;margin:0 8px}
   footer a:hover{color:var(--ink)}
 </style>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-
 <header>
-  <a class="logo" href="/">&#9650; anymetric</a>
-  <a class="back" href="/">&larr; Главная</a>
+<a class="logo" href="/">▲ anymetric</a>
+<a class="back" href="/">← Главная</a>
 </header>
-
 <main>
-  <div class="eyebrow">Свяжитесь с нами</div>
-  <h1>Напишите нам.</h1>
-  <p class="lede">Вопросы, отзывы, идеи, всё, что вы хотите, чтобы мы исправили &mdash; <strong>мы читаем каждое сообщение</strong>, обычно в течение дня. &mdash; Michael</p>
-
-  <div id="err" class="err"></div>
-
-  <form id="fb" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="69e73890-eac7-48c0-a893-64889a397db0">
-    <input type="hidden" name="subject" value="[anymetric] Contact / feedback">
-    <input type="hidden" name="from_name" value="anymetric.ai contact form">
-
-    <label>
-      E-mail <span class="opt">(необязательно, но позволяет нам ответить)</span>
-      <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="vy@company.com">
-    </label>
-
-    <label>
+<div class="eyebrow">Связаться с нами</div>
+<h1>Напишите пару строк.</h1>
+<p class="lede">Вопросы, отзывы, идеи, всё, что нужно исправить: <strong>мы читаем каждое сообщение</strong>, обычно в течение дня. Михаил</p>
+<div class="err" id="err"></div>
+<form action="https://api.web3forms.com/submit" id="fb" method="POST">
+<input name="access_key" type="hidden" value="69e73890-eac7-48c0-a893-64889a397db0"/>
+<input name="subject" type="hidden" value="[anymetric ru] Contact / feedback"/>
+<input name="from_name" type="hidden" value="ru.anymetric.ai contact form"/>
+<label>
+      Почта <span class="opt">(необязательно, но так мы сможем ответить)</span>
+<input autocomplete="email" inputmode="email" name="email" placeholder="name@company.ru" type="email"/>
+</label>
+<label>
       Ваша роль
-      <input type="text" name="role" autocomplete="organization-title" placeholder="Основатель &middot; PM &middot; Маркетолог &middot; Инвестор &middot; Другое">
-    </label>
-
-    <label>
+      <input autocomplete="organization-title" name="role" placeholder="Основатель · Продакт · Маркетолог · Инвестор · Другое" type="text"/>
+</label>
+<label>
       Ваше сообщение <span class="req">*</span>
-      <textarea name="message" required maxlength="2000" placeholder="Что у вас на уме. Что вас смутило. Что вы хотели бы, чтобы мы построили. Без прикрас."></textarea>
+<textarea maxlength="2000" name="message" placeholder="Что у вас на уме. Что показалось непонятным. Чего вам не хватает. Пишите резко." required=""></textarea>
+</label>
+<label class="check">
+<input name="follow_up" type="checkbox" value="yes"/>
+      Можно ответить мне по почте, если появится вопрос
     </label>
-
-    <label class="check">
-      <input type="checkbox" name="follow_up" value="yes">
-      Можно написать по email, если у вас есть вопрос
-    </label>
-
-    <div class="hp"><label>Не заполняйте: <input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
-
-    <button type="submit" id="submit">Отправить сообщение</button>
-  </form>
-
-  <div id="success" class="success">
-    <h2>Получили.</h2>
-    <p>Прочитаем в течение дня. Если вы отметили поле для обратной связи, ответим с <strong>lab@anymetric.ai</strong>.</p>
-    <a href="/">&larr; На главную</a>
-  </div>
+<div class="hp"><label>Не заполняйте: <input autocomplete="off" name="botcheck" tabindex="-1" type="text"/></label></div>
+<button id="submit" type="submit">Отправить</button>
+</form>
+<div class="success" id="success">
+<h2>Принято.</h2>
+<p>Мы прочитаем в течение дня. Если вы отметили галочку про ответ, вам напишет <strong>lab@anymetric.ai</strong>.</p>
+<a href="/">← На главную</a>
+</div>
 </main>
-
-<footer>
-  <a href="/">Главная</a> &middot;
-  <a href="mailto:lab@anymetric.ai">lab@anymetric.ai</a> &middot;
-  <a href="/legal/privacy">Конфиденциальность</a>
-</footer>
-
+<footer><a href="/">Главная</a> ·   <a href="mailto:lab@anymetric.ai">lab@anymetric.ai</a></footer>
 <script>
 (function(){
   var form = document.getElementById('fb');
@@ -211,7 +189,7 @@
 
     btn.disabled = true;
     var originalLabel = btn.textContent;
-    btn.textContent = 'Отправка...';
+    btn.textContent = 'Отправляем…';
 
     fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
       .then(function(res){ return res.json(); })
@@ -221,11 +199,11 @@
           successEl.classList.add('show');
           if (window.plausible) window.plausible('feedback-submit');
         } else {
-          throw new Error((json && json.message) || 'Send failed');
+          throw new Error((json && json.message) || 'Ошибка отправки');
         }
       })
       .catch(function(){
-        errEl.textContent = "Что-то сломалось. Напишите напрямую на lab@anymetric.ai — разберёмся.";
+        errEl.textContent = "Что-то сломалось. Напишите на lab@anymetric.ai, мы разберёмся.";
         errEl.classList.add('show');
         btn.disabled = false;
         btn.textContent = originalLabel;
@@ -233,6 +211,5 @@
   });
 })();
 </script>
-
 </body>
 </html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>document.documentElement.className+=' js'</script>
+<title>Аудит производительности сайта и ответа сервера | Anymetric</title>
+<meta content="Аудит производительности сайта: Core Web Vitals, время ответа сервера, сторонние скрипты и архитектура, с исправлениями, ранжированными по влиянию на конверсию." name="description"/>
+<meta content="light" name="color-scheme"/>
+<meta content="#fafafa" name="theme-color"/>
+<link href="https://ru.anymetric.ai/performance-audit" rel="canonical"/>
+<link href="https://anymetric.ai/performance-audit" hreflang="en" rel="alternate"/>
+<link href="https://ru.anymetric.ai/performance-audit" hreflang="ru" rel="alternate"/>
+<link href="https://anymetric.ai/performance-audit" hreflang="x-default" rel="alternate"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/favicon-16.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/site.webmanifest" rel="manifest"/>
+<meta content="website" property="og:type"/>
+<meta content="https://ru.anymetric.ai/performance-audit" property="og:url"/>
+<meta content="Аудит производительности сайта и ответа сервера | Anymetric" property="og:title"/>
+<meta content="Аудит производительности сайта: Core Web Vitals, время ответа сервера, сторонние скрипты и архитектура, с исправлениями, ранжированными по влиянию на конверсию." property="og:description"/>
+<meta content="https://ru.anymetric.ai/og-image-v2.png" property="og:image"/>
+<meta content="2400" property="og:image:width"/>
+<meta content="1260" property="og:image:height"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="Anymetric" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Аудит производительности сайта и ответа сервера | Anymetric" name="twitter:title"/>
+<meta content="Аудит производительности сайта: Core Web Vitals, время ответа сервера, сторонние скрипты и архитектура, с исправлениями, ранжированными по влиянию на конверсию." name="twitter:description"/>
+<meta content="https://ru.anymetric.ai/og-image-v2.png" name="twitter:image"/>
+<link as="font" crossorigin="" href="/fonts/inter-tight-latin-800-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/fonts/inter-tight-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
+<!-- -- Plausible Analytics (privacy-first, GDPR-compliant, no cookies) -- -->
+<script data-domain="anymetric.ai" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
+<script defer="" src="/consent.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://ru.anymetric.ai/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Продуктовый аудит",
+      "item": "https://ru.anymetric.ai/product-audit"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Аудит скорости и ответа сервера"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Быстрый сайт ранжируется выше?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Скорость улучшает опыт и может влиять на конверсию. Core Web Vitals один из многих сигналов для поисковиков, и эффект на позиции мы не обещаем."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чем отличаются лабораторные и полевые данные?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Лабораторные данные берутся из контролируемых тестов и подходят для диагностики. Полевые данные берутся у реальных пользователей и показывают, что они реально видят. Мы используем оба вида."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Вы можете и исправить найденное?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Мы описываем исправления и проводим их с вашими разработчиками или хостинг-провайдером. Небольшие изменения можем сделать сами."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Вы проверяете безопасность?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Проверяем основы безопасности: заголовки, защиту передачи и открытые эндпоинты. Тест на проникновение отдельная специализированная услуга."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Аудит производительности сайта и ответа сервера",
+  "serviceType": "Аудит скорости и ответа сервера",
+  "description": "Аудит производительности сайта: Core Web Vitals, время ответа сервера, сторонние скрипты и архитектура, с исправлениями, ранжированными по влиянию на конверсию.",
+  "url": "https://ru.anymetric.ai/performance-audit",
+  "provider": {
+    "@id": "https://anymetric.ai/#org"
+  },
+  "areaServed": [
+    "DE",
+    "RU",
+    "GB",
+    "US",
+    "EU"
+  ]
+}
+</script>
+<link href="/site.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<div aria-hidden="true" class="progress" id="bar"></div>
+<nav aria-label="Основная навигация" class="nav"><div class="wrap">
+<a aria-label="anymetric: на главную" class="brand" href="/"><svg aria-hidden="true" fill="none" viewbox="0 0 30 28">
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+<g opacity=".75" stroke="#12b5c2" transform="translate(-2,0)"><path d="M1 2 L15 26 L29 2"></path><path d="M5.5 11 H24.5"></path></g>
+<g opacity=".75" stroke="#e8390e" transform="translate(2,0)"><path d="M1 2 L15 26 L29 2"></path><path d="M5.5 11 H24.5"></path></g>
+<g stroke="#111110" stroke-width="2.4"><path d="M1 2 L15 26 L29 2"></path><path d="M5.5 11 H24.5"></path></g>
+</g>
+</svg>anymetric</a>
+<div class="links">
+<a href="/#services">Услуги</a>
+<a href="/product-audit">Продуктовый аудит</a>
+<a href="/geo-aeo-optimization">GEO / AEO</a>
+<a href="/on-premise-ai">ИИ на ваших серверах</a>
+<a href="/results">Результаты</a>
+</div>
+<div class="nav-right">
+<details aria-label="Язык" class="lang-sw" id="langSw" role="navigation"><summary class="ls-cur" lang="ru">RU ▾</summary><div class="ls-drop"><a class="ls-opt" href="https://anymetric.ai/performance-audit?lang=en" hreflang="en" lang="en">EN</a><a class="ls-opt ls-active" href="#" hreflang="ru" lang="ru">RU</a><a class="ls-opt" href="https://anymetric.ai/de/" hreflang="de" lang="de">DE</a></div></details>
+<a class="btn" href="/#audit">Бесплатный аудит <span aria-hidden="true">→</span></a>
+<button aria-controls="drawer" aria-expanded="false" aria-label="Открыть или закрыть меню" class="burger" id="burger">
+<svg aria-hidden="true" fill="none" focusable="false" height="24" viewbox="0 0 24 24" width="24"><rect fill="currentColor" height="2" rx="1" width="18" x="3" y="6"></rect><rect fill="currentColor" height="2" rx="1" width="18" x="3" y="11"></rect><rect fill="currentColor" height="2" rx="1" width="18" x="3" y="16"></rect></svg>
+</button>
+</div>
+</div></nav>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside aria-hidden="true" aria-label="Меню" class="drawer" id="drawer">
+<button aria-label="Закрыть меню" class="drawer-close" id="drawerClose" type="button">×</button>
+<nav class="drawer-nav">
+<a class="drawer-item" href="/">Главная</a>
+<div class="drawer-h">Как мы работаем</div><a class="drawer-sub" href="/product-management-outsourcing">Аутсорсинг продакт-менеджмента</a><a class="drawer-sub" href="/ai-product-management">Управление ИИ-продуктами</a><a class="drawer-sub" href="/project-management">Управление проектами</a>
+<div class="drawer-h">Что мы чиним</div><a class="drawer-sub" href="/customer-acquisition">Привлечение клиентов</a><a class="drawer-sub" href="/onboarding-activation">Онбординг и активация</a><a class="drawer-sub" href="/conversion-optimization">Оптимизация конверсии</a><a class="drawer-sub" href="/customer-retention">Удержание и повторные покупки</a><a class="drawer-sub" href="/ai-agents">ИИ-агенты и автоматизация</a>
+<div class="drawer-h">Продуктовый аудит</div><a class="drawer-sub" href="/product-audit">Продуктовый аудит</a><a class="drawer-sub" href="/ux-audit">Аудит UX и юзабилити</a><a class="drawer-sub" href="/customer-journey-audit">Аудит клиентского пути</a><a class="drawer-sub" href="/performance-audit">Аудит скорости и ответа сервера</a><a class="drawer-sub" href="/seo-audit">Аудит SEO и готовности к ИИ-поиску</a>
+<div class="drawer-h">Ещё</div>
+<a class="drawer-sub" href="/geo-aeo-optimization">GEO / AEO оптимизация</a><a class="drawer-sub" href="/on-premise-ai">ИИ на ваших серверах</a><a class="drawer-sub" href="/white-label">White label для агентств</a><a class="drawer-sub" href="/results">Результаты</a><a class="drawer-sub" href="/playbook">Плейбук по росту продукта</a>
+</nav>
+<div class="drawer-cta"><a class="btn red" href="/#audit">Получить бесплатный аудит →</a></div>
+</aside>
+<main id="main">
+<header class="ph"><div class="wrap">
+<ol aria-label="Навигация по разделам" class="crumbs"><li><a href="/">Главная</a></li><li><a href="/product-audit">Продуктовый аудит</a></li><li aria-current="page">Аудит скорости и ответа сервера</li></ol>
+<h1>Аудит производительности сайта и ответа сервера</h1>
+<p class="sub">Скорость и надёжность незаметны, пока не начинают стоить заказов. Мы измеряем реальную производительность, находим узкое место в коде, хостинге, сторонних скриптах или архитектуре и ранжируем исправления.</p>
+<div class="cta"><a class="btn" href="#audit">Получить бесплатный аудит →</a><a class="btn ghost" href="/#services">Все услуги</a></div>
+<div class="stats n1"><div class="stat reveal"><b>50+</b><span>аудитов UX/CX и продукта</span></div></div>
+</div></header>
+<section class="pg"><div class="wrap"><h2 class="reveal">Признаки, что нужен аудит производительности</h2><div class="body reveal"><ul class="list"><li>Страницы кажутся медленными на мобильном или при слабой связи.</li><li>Отчёты Core Web Vitals показывают URL с плохими или требующими улучшения показателями.</li><li>Время ответа сервера растёт при трафике кампаний.</li><li>Каждый маркетинговый инструмент добавил ещё один скрипт.</li><li>Вы сомневаетесь, что архитектура, например монолит, выдержит следующий этап роста.</li></ul></div></div></section>
+<section class="pg"><div class="wrap"><h2 class="reveal">Что мы делаем</h2><div class="body reveal"><ul class="list"><li>Core Web Vitals: LCP, INP и CLS, с разделением лабораторных тестов и полевых данных.</li><li>Ответ сервера: время до первого байта, кэширование, CDN и узкие места базы данных.</li><li>Фронтенд: изображения, шрифты, блокирующие отрисовку ресурсы и вес JavaScript.</li><li>Сторонние скрипты: аналитика, теги, чат-виджеты и их цена.</li><li>Надёжность: частота ошибок, таймауты и поведение на пиковой нагрузке.</li><li>Разбор архитектуры: монолит против сервисов, где каждый выбор помогает, а где вредит.</li></ul></div></div></section>
+<section class="pg"><div class="wrap"><h2 class="reveal">Что вы получаете</h2><div class="body reveal"><ul class="list"><li>Замеры на реальных устройствах и сетях как исходный уровень.</li><li>Ранжированный список исправлений с ожидаемым влиянием на опыт и конверсию.</li><li>Спецификации для разработчиков и хостинга.</li><li>Настроенный мониторинг, чтобы регрессии ловились сразу.</li></ul></div></div></section>
+<section class="pg"><div class="wrap"><h2 class="reveal">Как это устроено</h2><div class="body reveal"><ol class="how"><li><b>Исходный уровень</b><span>Лабораторные и полевые замеры на ключевых шаблонах.</span></li><li><b>Диагноз</b><span>Ищем узкое место слой за слоем.</span></li><li><b>Ранжирование</b><span>Исправления упорядочены по эффекту и трудозатратам. Аудит и бэклог занимают около недели.</span></li><li><b>Проверка</b><span>Повторяем замеры после изменений и сравниваем с исходным уровнем.</span></li></ol></div></div></section>
+<section class="pg"><div class="wrap"><h2 class="reveal">Для кого это</h2><div class="body reveal"><ul class="list"><li>Интернет-магазины с пиками кампаний и медленными или нестабильными страницами.</li><li>Продукты на старом монолите, которые решают, разделять его или заменять.</li><li>Сайты, перегруженные маркетинговыми тегами и виджетами.</li></ul><p>Не подойдёт, если вам нужен тест на проникновение или формальная программа нагрузочного тестирования. Это отдельные специализированные услуги.</p></div></div></section>
+<section class="pg"><div class="wrap"><h2 class="reveal">Что мы отслеживаем</h2><div class="body reveal"><ul class="list"><li>Core Web Vitals от реальных пользователей (полевые данные) и из контролируемых тестов (лабораторные данные).</li><li>Время до первого байта по шаблонам и регионам.</li><li>Вес JavaScript и число сторонних запросов на страницу.</li><li>Ошибки и таймауты в пики кампаний.</li></ul></div></div></section>
+<section class="pg"><div class="wrap"><h2 class="reveal">Опыт за этим</h2><div class="body reveal"><p>Работа с миграциями платформ и CMS с 2011 года и более 50 продуктовых аудитов. Запуск e-commerce с нуля поднял конверсию на 58% квартал к кварталу.</p></div></div></section>
+<section class="pg pg-faq"><div class="wrap"><h2 class="reveal">Частые вопросы</h2><div class="body reveal"><details class="faq" open=""><summary>Быстрый сайт ранжируется выше?</summary><div class="faq-a">Скорость улучшает опыт и может влиять на конверсию. Core Web Vitals один из многих сигналов для поисковиков, и эффект на позиции мы не обещаем.</div></details><details class="faq"><summary>Чем отличаются лабораторные и полевые данные?</summary><div class="faq-a">Лабораторные данные берутся из контролируемых тестов и подходят для диагностики. Полевые данные берутся у реальных пользователей и показывают, что они реально видят. Мы используем оба вида.</div></details><details class="faq"><summary>Вы можете и исправить найденное?</summary><div class="faq-a">Мы описываем исправления и проводим их с вашими разработчиками или хостинг-провайдером. Небольшие изменения можем сделать сами.</div></details><details class="faq"><summary>Вы проверяете безопасность?</summary><div class="faq-a">Проверяем основы безопасности: заголовки, защиту передачи и открытые эндпоинты. Тест на проникновение отдельная специализированная услуга.</div></details></div></div></section>
+<section class="rel"><div class="wrap">
+<span class="mono idx">Связанное</span>
+<h2 style="font-size:clamp(26px,5vw,40px);margin-top:10px">Связанные услуги</h2>
+<div class="rel-grid r4"><a class="rel-card" href="/product-audit"><b>Продуктовый аудит</b><span>Для полной картины</span></a><a class="rel-card" href="/seo-audit"><b>Аудит SEO и готовности к ИИ-поиску</b><span>Потому что скорость и доступность для роботов связаны</span></a><a class="rel-card" href="/conversion-optimization"><b>Оптимизация конверсии</b><span>Чтобы превратить скорость в заказы</span></a><a class="rel-card" href="/project-management"><b>Управление проектами</b><span>Для миграций и смены платформы</span></a></div>
+</div></section>
+<section class="big-cta pg-cta" id="audit"><div class="wrap two">
+<div class="reveal"><span class="mono idx">Бесплатный аудит</span><h2>Скажите, что <em>двигать первым.</em></h2><p class="lead">Опишите задачу и метрику, которую хотите сдвинуть. Senior-продакт ответит в течение 48 часов с конкретным разбором. Без презентаций.</p></div>
+<form class="form-grid reveal" method="POST" name="audit-intake">
+<input name="form-name" type="hidden" value="audit-intake"/>
+<input name="access_key" type="hidden" value="69e73890-eac7-48c0-a893-64889a397db0"/>
+<input name="subject" type="hidden" value="[anymetric ru] Service page: /performance-audit"/>
+<p style="display:none;"><label>Don't fill this out: <input name="bot-field"/></label></p>
+<input autocomplete="off" name="botcheck" style="display:none" tabindex="-1" type="checkbox"/>
+<div><label class="fl" for="a-name">Имя и фамилия</label><input autocomplete="name" id="a-name" name="name" placeholder="Ваше имя" required="" type="text"/></div>
+<div><label class="fl" for="a-email">Рабочая почта</label><input autocomplete="email" id="a-email" name="email" placeholder="name@company.ru" required="" type="email"/></div>
+<div class="full"><label class="fl" for="a-company">Компания</label><input autocomplete="organization" id="a-company" name="company" placeholder="Ваша компания" type="text"/></div>
+<div class="full"><label class="fl" for="a-challenge">Ваша задача и метрика, которую нужно сдвинуть</label><textarea id="a-challenge" name="challenge" placeholder="Метрика, которую нужно сдвинуть, узкое место или возможность, которую вы, как вам кажется, упускаете."></textarea></div>
+<div class="full"><button class="btn" onclick="window.plausible&amp;&amp;plausible('Audit Form Submit',{props:{form:'audit-intake'}})" style="width:100%" type="submit">Отправить на бесплатный аудит →</button><p class="micro">Ответит senior-продакт с опытом в ИИ в течение 48 часов. Без отдела продаж. Без напоминаний, если вы их не хотите.</p><p class="micro consent">Отправляя форму, вы соглашаетесь, что мы используем ваши данные для ответа вам. Подробнее в <a href="javascript:void(0)" onclick="openLegal('privacy')">политике конфиденциальности</a>.</p></div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div>
+<div class="foot-brand"><svg aria-hidden="true" fill="none" viewbox="0 0 30 28"><g stroke="#e8390e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><path d="M1 2 L15 26 L29 2"></path><path d="M5.5 11 H24.5"></path></g></svg>anymetric</div>
+<p>Практическая экспертиза в продукте, проектах и росте. Работаем в любом формате.<br/>Центральная Европа · <a href="mailto:lab@anymetric.ai" style="text-decoration:underline">lab@anymetric.ai</a></p>
+<div class="certs"><span class="cert">AI Product Academy</span><span class="cert">Maven</span><span class="cert">DeepLearning.AI</span></div>
+</div>
+<div class="foot-col"><div class="fh">Как мы работаем</div><a href="/product-management-outsourcing">Аутсорсинг продакт-менеджмента</a><a href="/ai-product-management">Управление ИИ-продуктами</a><a href="/project-management">Управление проектами</a></div>
+<div class="foot-col"><div class="fh">Что мы чиним</div><a href="/customer-acquisition">Привлечение клиентов</a><a href="/onboarding-activation">Онбординг и активация</a><a href="/conversion-optimization">Оптимизация конверсии</a><a href="/customer-retention">Удержание и повторные покупки</a><a href="/ai-agents">ИИ-агенты и автоматизация</a><a href="/geo-aeo-optimization">GEO / AEO оптимизация</a><a href="/on-premise-ai">ИИ на ваших серверах</a></div>
+<div class="foot-col"><div class="fh">Продуктовый аудит</div><a href="/product-audit">Продуктовый аудит</a><a href="/ux-audit">Аудит UX и юзабилити</a><a href="/customer-journey-audit">Аудит клиентского пути</a><a href="/performance-audit">Аудит скорости и ответа сервера</a><a href="/seo-audit">Аудит SEO и готовности к ИИ-поиску</a></div>
+<div class="foot-col"><div class="fh">Компания</div><a href="/results">Результаты</a><a href="/white-label">White label для агентств</a><a href="/playbook">Плейбук по росту продукта</a><a href="/#audit">Бесплатный аудит</a><a href="https://anymetric.ai/performance-audit?lang=en" hreflang="en" lang="en">English</a><a href="https://anymetric.ai/de/" hreflang="de" lang="de">Deutsch</a></div>
+</div>
+<div class="foot-bot">
+<div>© 2026 anymetric. Все права защищены.</div>
+<div><a href="javascript:void(0)" onclick="openLegal('privacy')">Политика конфиденциальности</a>  · 
+      <a href="javascript:void(0)" onclick="openLegal('terms')">Условия использования</a>  · 
+      <a href="javascript:void(0)" onclick="openLegal('cookies')">Политика cookie</a>  · 
+      <a href="javascript:void(0)" onclick="window.amConsent&amp;&amp;amConsent()">Настройки cookie</a></div>
+</div>
+</div></footer>
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  if(bar)addEventListener('scroll',function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
+  var st=document.getElementById('stage');
+  if(st&&matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();var x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;st.style.setProperty('--dx',Math.max(-1,Math.min(1,x*2))*1.6);st.style.setProperty('--dy',Math.max(-1,Math.min(1,y*2))*.8)},{passive:true});
+  }
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  var burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),overlay=document.getElementById('drawerOverlay');
+  function setDrawer(open){
+    drawer.classList.toggle('open',open);overlay.classList.toggle('open',open);burger.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open);drawer.setAttribute('aria-hidden',!open);
+    document.body.style.overflow=open?'hidden':'';
+  }
+  burger.addEventListener('click',function(){setDrawer(!drawer.classList.contains('open'))});
+  overlay.addEventListener('click',function(){setDrawer(false)});
+  document.getElementById('drawerClose').addEventListener('click',function(){setDrawer(false);burger.focus()});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setDrawer(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false)});
+  addEventListener('resize',function(){if(innerWidth>=1024)setDrawer(false)});
+
+  document.querySelectorAll('a[href="#audit"],a[href="/#audit"]').forEach(function(el){
+    el.addEventListener('click',function(){if(window.plausible)plausible('CTA Click — Free Audit')});
+  });
+})();
+</script>
+<!-- =======================================
+     LEGAL MODAL
+     ======================================= -->
+<style>
+.legal-overlay {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(17,17,16,0.88); backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px); overflow-y:auto; padding:40px 20px;
+}
+.legal-overlay.open { display:flex; align-items:flex-start; justify-content:center; }
+.legal-modal {
+  background:var(--paper); border:1px solid var(--hairline);
+  max-width:720px; width:100%; padding:48px 48px 56px;
+  position:relative; margin:auto;
+}
+.legal-close {
+  position:absolute; top:20px; right:24px;
+  background:none; border:none; color:var(--text-muted);
+  font-size:22px; cursor:pointer; line-height:1;
+}
+.legal-close:hover { color:var(--accent); }
+.legal-modal h2 { font-size:24px; font-weight:800; margin-bottom:8px; color:var(--text); }
+.legal-modal .legal-date { font-size:11px; color:var(--text-muted); letter-spacing:.1em; text-transform:uppercase; margin-bottom:32px; }
+.legal-modal h3 { font-size:14px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.12em; margin:28px 0 10px; }
+.legal-modal p, .legal-modal li { font-size:14px; color:var(--text-muted); line-height:1.75; margin-bottom:10px; }
+.legal-modal ul { padding-left:20px; }
+.legal-modal a { color:var(--accent); text-decoration:none; }
+@media(max-width:600px){ .legal-modal{ padding:32px 24px 40px; } }
+</style>
+<div aria-labelledby="legalTitle" aria-modal="true" class="legal-overlay" id="legalOverlay" role="dialog">
+<div class="legal-modal" id="legalModal">
+<button aria-label="Закрыть" class="legal-close" onclick="closeLegal()">×</button>
+<div id="legalContent"></div>
+</div>
+</div>
+<script>
+const legalDocs = {
+  privacy: `
+    <h2>Политика конфиденциальности</h2>
+    <div class="legal-date">Действует с 4 декабря 2026</div>
+    <p>anymetric («мы») защищает ваши персональные данные в соответствии с применимым законодательством о защите данных, включая Общий регламент ЕС по защите данных (GDPR).</p>
+    <h3>1. Какие данные мы собираем</h3>
+    <p>Когда вы отправляете заявку на аудит, сообщение или запрашиваете плейбук, мы получаем ваше имя, рабочую почту, название компании, должность и описание задачи, которое вы написали сами. Платёжные данные мы не собираем.</p>
+    <h3>2. Аналитика и cookie</h3>
+    <p>Для статистики посещений мы используем <strong>Plausible Analytics</strong>. Он работает без cookie и не собирает персональные данные. С вашего согласия мы подключаем <strong>Microsoft Clarity</strong> для записи сессий. Он использует cookie и включается только после того, как вы нажмёте «Принять». Согласие можно отозвать в любой момент через «Настройки cookie» внизу страницы.</p>
+    <h3>3. Как мы используем данные</h3>
+    <p>Данные из форм нужны только для того, чтобы ответить вам или подготовить запрошенный материал. Мы не продаём и не передаём их третьим лицам для рекламы. В рассылки без вашего явного согласия мы вас не добавляем.</p>
+    <h3>4. Обработка форм</h3>
+    <p>Формы на сайте отправляются через сервис <strong>Web3Forms</strong>, который доставляет заявку нам на почту. Данные заявки проходят через его инфраструктуру только для доставки.</p>
+    <h3>5. Срок хранения</h3>
+    <p>Данные обращений мы храним 24 месяца с даты отправки или до вашего запроса на удаление, смотря что наступит раньше.</p>
+    <h3>6. Ваши права</h3>
+    <p>Вы можете в любой момент запросить доступ к своим данным, их исправление или удаление. Для этого напишите на <a href="mailto:privacy@anymetric.ai">privacy@anymetric.ai</a>.</p>
+    <h3>7. Оператор данных</h3>
+    <p>anymetric, Суботица, Сербия. Контакт: <a href="mailto:privacy@anymetric.ai">privacy@anymetric.ai</a></p>
+  `,
+  terms: `
+    <h2>Условия использования</h2>
+    <div class="legal-date">Действует с 4 декабря 2026</div>
+    <p>Пользуясь сайтом anymetric.ai или заказывая наши услуги, вы соглашаетесь со следующими условиями.</p>
+    <h3>1. Услуги</h3>
+    <p>anymetric оказывает услуги в области продакт-менеджмента, управления проектами, GEO-оптимизации, автоматизации и разработки ИИ-продуктов. Состав результатов, сроки и стоимость определяются в отдельном договоре на каждый проект.</p>
+    <h3>2. Бесплатный аудит</h3>
+    <p>Бесплатный аудит это диагностика без обязательств. Отправка заявки не создаёт договора и не накладывает обязательств ни на одну из сторон.</p>
+    <h3>3. Метрики и результаты</h3>
+    <p>Метрики и этапы работы согласуются письменно до её начала. Результат зависит от стартовой точки, рынка и внешних факторов, поэтому мы не гарантируем конкретный рост показателей. Условия оплаты по этапам фиксируются в договоре.</p>
+    <h3>4. Права на результат</h3>
+    <p>Результаты, исходный код и документация, созданные в рамках оплаченного проекта, передаются заказчику после окончательной оплаты, если письменно не согласовано иное.</p>
+    <h3>5. Конфиденциальность</h3>
+    <p>Мы по умолчанию считаем всю информацию клиента конфиденциальной. Мы не упоминаем вашу компанию, проект или результаты публично без вашего письменного согласия.</p>
+    <h3>6. Ограничение ответственности</h3>
+    <p>Наша ответственность ограничена суммой, уплаченной по конкретному проекту. Мы не отвечаем за косвенные, сопутствующие и предполагаемые убытки.</p>
+    <h3>7. Применимое право</h3>
+    <p>Эти условия регулируются правом Республики Сербия. Споры разрешает компетентный суд в Республике Сербия.</p>
+    <h3>8. Контакт</h3>
+    <p><a href="mailto:lab@anymetric.ai">lab@anymetric.ai</a></p>
+  `,
+  cookies: `
+    <h2>Политика cookie</h2>
+    <div class="legal-date">Действует с 4 декабря 2026</div>
+    <p>Рекламные cookie и сторонние cookie для отслеживания на сайте не используются. Cookie для записи сессий включаются только с вашего согласия.</p>
+    <h3>Статистика посещений</h3>
+    <p>Мы используем <strong>Plausible Analytics</strong>. Он работает без cookie и без сбора персональных данных, поэтому согласие для него не требуется.</p>
+    <h3>Записи сессий</h3>
+    <p>С вашего согласия мы подключаем <strong>Microsoft Clarity</strong>, чтобы понимать, как посетители пользуются сайтом. Clarity устанавливает cookie и записывает взаимодействия со страницей. Пока вы не нажали «Принять», он не загружается. Выбор можно изменить в любой момент через «Настройки cookie» внизу страницы.</p>
+    <h3>Отправка форм</h3>
+    <p>Формы отправляются через <strong>Web3Forms</strong>, который доставляет заявку нам на почту. Сам процесс отправки cookie не устанавливает. Данные используются только для ответа на ваше обращение.</p>
+    <h3>Контакт</h3>
+    <p>Вопросы о работе с данными: <a href="mailto:privacy@anymetric.ai">privacy@anymetric.ai</a></p>
+  `
+};
+
+
+function openLegal(doc){
+  document.getElementById('legalContent').innerHTML = legalDocs[doc];
+  document.getElementById('legalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLegal(){
+  document.getElementById('legalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('legalOverlay').addEventListener('click',function(e){
+  if(e.target===this) closeLegal();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape') closeLegal();
+});
+</script>
+<script>
+/* UNIVERSAL FORM HANDLER: every form[name] posts to web3forms (leads arrive by email at lab@anymetric.ai) */
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
+
+document.querySelectorAll("form[name]").forEach(form => {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector("button[type=submit]");
+    const originalText = btn ? btn.textContent : "";
+    const old = form.querySelector(".form-err"); if (old) old.remove();
+    if (btn) { btn.disabled = true; btn.textContent = "Отправляем…"; }
+
+    const fd = new FormData(form);
+    fd.append("form_source", form.getAttribute("name"));
+    fd.append("submitted_at", new Date().toISOString());
+    fd.append("page", window.location.pathname);
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", body: fd });
+      if (!res.ok) throw new Error("Submit failed: " + res.status);
+
+      if (typeof plausible === "function") {
+        plausible("Form Submit Success", { props: { form: form.getAttribute("name") } });
+      }
+      form.innerHTML = '<div class="full" role="status" style="padding:28px 0;grid-column:1/-1">' +
+        '<div style="font-size:32px;margin-bottom:12px">✓</div>' +
+        '<div style="font-size:20px;font-weight:700;margin-bottom:8px">Принято. Senior-продакт ответит в течение 48 часов.</div>' +
+        '<div style="font-size:14px;opacity:.75">Загляните во входящие, включая спам, на всякий случай.</div></div>';
+    } catch (err) {
+      console.error(err);
+      if (btn) { btn.disabled = false; btn.textContent = originalText; }
+      const p = document.createElement("p");
+      p.className = "form-err"; p.setAttribute("role", "alert");
+      p.textContent = "Что-то пошло не так. Попробуйте ещё раз или напишите на lab@anymetric.ai";
+      (btn ? btn.parentElement : form).appendChild(p);
+    }
+  });
+});
+</script>
+<script>
+(function(){
+  var sw=document.getElementById('langSw');
+  if(!sw)return;
+  document.addEventListener('click',function(e){if(!sw.contains(e.target))sw.removeAttribute('open');});
+  sw.querySelectorAll('.ls-opt:not(.ls-active)').forEach(function(a){
+    a.addEventListener('click',function(){try{localStorage.setItem('am_lang_chosen','manual')}catch(e){}});
+  });
+}());
+</script>
+</body>
+</html>
