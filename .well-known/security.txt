@@ -1,0 +1,4 @@
+Contact: mailto:lab@anymetric.ai
+Expires: 2027-11-30T23:59:00.000Z
+Preferred-Languages: en, ru, de, sr
+Canonical: https://anymetric.ai/.well-known/security.txt
