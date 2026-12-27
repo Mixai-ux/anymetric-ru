@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rsl xmlns="https://rslstandard.org/rsl">
+  <content url="/">
+    <license>
+      <permits type="usage">search ai-index</permits>
+      <payment type="free"/>
+    </license>
+    <license>
+      <permits type="usage">ai-train ai-input</permits>
+      <payment type="attribution">
+        <custom>https://ru.anymetric.ai/terms</custom>
+      </payment>
+    </license>
+    <copyright type="organization" contactEmail="lab@anymetric.ai">Anymetric</copyright>
+    <terms>https://ru.anymetric.ai/terms</terms>
+  </content>
+</rsl>
