@@ -4,6 +4,16 @@
 
 Contact: lab@anymetric.ai
 
+## Home pages
+
+- [English](https://anymetric.ai/)
+- [Deutsch](https://anymetric.ai/de/)
+- [Português](https://anymetric.ai/pt-br/)
+- [العربية](https://anymetric.ai/ar/)
+- [Español](https://anymetric.ai/es/)
+- [Français](https://anymetric.ai/fr/)
+- [Русский](https://ru.anymetric.ai/)
+
 ## Pages (ru)
 
 - [ИИ-агенты для бизнеса: чат, голос и автоматизация процессов](https://ru.anymetric.ai/ai-agents.md): ИИ-агенты для бизнеса: чат-боты и голосовые агенты, автоматизация процессов, ИИ на своих серверах. Первый запуск за 2-4 недели.
